@@ -1,0 +1,262 @@
+:root {
+  --bg: #101011;
+  --raised: #1f1f1f;
+  --border: #2e2e2e;
+  --text: #ffffff;
+  --muted: #bcbcbc;
+  --faint: #747474;
+  --green: #22c55e;
+  --red: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 13px;
+  padding: 14px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+h1 {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sub {
+  margin-inline-start: auto;
+  color: var(--faint);
+  font-size: 11px;
+}
+
+main {
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.row.indent {
+  padding-inline-start: 14px;
+  color: var(--muted);
+}
+
+label {
+  color: var(--muted);
+  flex: 1;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+input[type="range"] {
+  width: 110px;
+  accent-color: var(--green);
+}
+
+.val {
+  color: var(--faint);
+  font-size: 11px;
+  min-width: 52px;
+  text-align: center;
+}
+
+input[type="number"] {
+  width: 70px;
+}
+
+input[type="number"],
+select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+select {
+  width: 140px;
+}
+
+input[type="checkbox"].switch {
+  appearance: none;
+  width: 34px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex: none;
+}
+
+input[type="checkbox"].switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+input[type="checkbox"].switch:checked {
+  background: var(--green);
+}
+
+input[type="checkbox"].switch:checked::after {
+  transform: translateX(-16px);
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button.primary {
+  background: var(--green);
+  color: #06220f;
+}
+
+button.primary:hover {
+  filter: brightness(1.1);
+}
+
+button.danger {
+  background: var(--red);
+  color: #fff;
+}
+
+button.warn {
+  background: #d97706;
+  color: #fff;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 9px;
+}
+
+button.ghost:hover {
+  border-color: var(--green);
+  color: var(--text);
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.preflight {
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  margin-bottom: 10px;
+}
+
+.group-title {
+  color: var(--faint);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  margin-top: 4px;
+}
+
+details {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.ta-label {
+  display: block;
+  color: var(--faint);
+  font-size: 10.5px;
+  margin: 8px 0 4px;
+}
+
+textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  direction: ltr;
+  text-align: left;
+  resize: vertical;
+}
+
+.hint {
+  margin-top: 10px;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.hint.warn {
+  color: #fca5a5;
+}
