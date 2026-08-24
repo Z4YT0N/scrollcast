@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Fortune ScrollCast",
+  "version": "1.3.0",
+  "minimum_chrome_version": "116",
+  "description": "Cinematic auto-scroll screen recorder — records a smooth scrolling video of any website, ready for social media.",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "scripting",
+    "storage",
+    "downloads",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fortune ScrollCast",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "stop-recording": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Stop recording and save the video"
+    },
+    "pause-resume": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Pause / resume the recording"
+    }
+  }
+}

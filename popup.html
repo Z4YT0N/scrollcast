@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fortune ScrollCast</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo-dot"></div>
+      <h1>Fortune ScrollCast</h1>
+      <span class="sub">تصوير سكرول سينمائي</span>
+    </header>
+
+    <div class="preflight" id="preflight" hidden>
+      <span id="pfText"></span>
+    </div>
+
+    <main>
+      <p class="group-title">الحركة</p>
+
+      <div class="row">
+        <label for="speed">سرعة السكرول</label>
+        <div class="control">
+          <input type="range" id="speed" min="60" max="1200" step="20" />
+          <span class="val" id="speedVal"></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="easing">أسلوب الحركة</label>
+        <select id="easing">
+          <option value="cinematic">سينمائي</option>
+          <option value="documentary">وثائقي (أبطأ)</option>
+          <option value="linear">ثابت (Linear)</option>
+          <option value="energetic">سريع وحيوي</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="speedRamp">تدرج السرعة (هيرو أبطأ)</label>
+        <input type="checkbox" id="speedRamp" class="switch" />
+      </div>
+
+      <div class="row">
+        <label for="pauseAtSections">وقفة عند كل سيكشن</label>
+        <input type="checkbox" id="pauseAtSections" class="switch" />
+      </div>
+
+      <div class="row indent" id="sectionPauseRow">
+        <label for="sectionPause">مدة الوقفة (ثانية)</label>
+        <input type="number" id="sectionPause" min="0" max="5" step="0.1" />
+      </div>
+
+      <div class="row">
+        <label for="startHold">ثبات البداية (ثانية)</label>
+        <input type="number" id="startHold" min="0" max="10" step="0.5" />
+      </div>
+
+      <div class="row">
+        <label for="endHold">ثبات النهاية (ثانية)</label>
+        <input type="number" id="endHold" min="0" max="10" step="0.5" />
+      </div>
+
+      <div class="row">
+        <label for="returnToTop">رجوع لأول الصفحة في الآخر</label>
+        <input type="checkbox" id="returnToTop" class="switch" />
+      </div>
+
+      <p class="group-title">الكادر والجودة</p>
+
+      <div class="row">
+        <label for="aspect">أبعاد الفيديو</label>
+        <select id="aspect">
+          <option value="current">زي النافذة الحالية</option>
+          <option value="16:9">أفقي 16:9</option>
+          <option value="9:16">ريلز 9:16</option>
+          <option value="1:1">مربع 1:1</option>
+          <option value="4:5">إنستجرام 4:5</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="format">الفورمات</label>
+        <select id="format"></select>
+      </div>
+
+      <div class="row">
+        <label for="bitrate">الجودة</label>
+        <select id="bitrate">
+          <option value="20000000">عالية جدًا (20Mbps)</option>
+          <option value="12000000">عالية (12Mbps)</option>
+          <option value="8000000">متوسطة (8Mbps)</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="fps">الفريمات</label>
+        <select id="fps">
+          <option value="60">60 FPS</option>
+          <option value="30">30 FPS</option>
+        </select>
+      </div>
+
+      <p class="group-title">تجهيز الصفحة</p>
+
+      <div class="row">
+        <label for="prewarm">تسخين مسبق (تحميل الصور الكسولة)</label>
+        <input type="checkbox" id="prewarm" class="switch" />
+      </div>
+
+      <div class="row">
+        <label for="hideScrollbar">إخفاء السكرول بار</label>
+        <input type="checkbox" id="hideScrollbar" class="switch" />
+      </div>
+
+      <div class="row">
+        <label for="maxDuration">أقصى مدة (ثانية)</label>
+        <input type="number" id="maxDuration" min="0" max="600" step="10" />
+      </div>
+
+      <details>
+        <summary>عناصر تتخفي / تتبلور</summary>
+        <label class="ta-label" for="hideSelectors">CSS selectors تختفي تمامًا (سطر لكل واحد)</label>
+        <textarea id="hideSelectors" rows="2" placeholder=".cookie-banner&#10;#chat-widget"></textarea>
+        <label class="ta-label" for="redactSelectors">CSS selectors تتبلور (بيانات حساسة)</label>
+        <textarea id="redactSelectors" rows="2" placeholder=".client-name&#10;.price"></textarea>
+      </details>
+    </main>
+
+    <button id="markersBtn" class="ghost">🎯 معاينة وتعديل نقاط الوقوف</button>
+    <button id="startBtn" class="primary">⏺ ابدأ التصوير</button>
+    <div class="btn-row" id="activeBtns" hidden>
+      <button id="pauseBtn" class="warn">⏸ إيقاف مؤقت</button>
+      <button id="stopBtn" class="danger">⏹ أوقف وحفظ</button>
+    </div>
+
+    <p class="hint" id="hint">
+      هيتسجل التاب الحالي بعد تجهيز الصفحة (التجهيز مش بيظهر في الفيديو).
+      اختصارات: Esc إلغاء · Alt+Shift+S حفظ · Alt+Shift+P إيقاف مؤقت.
+    </p>
+    <p class="hint warn-text" id="err" hidden></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
