@@ -65,3 +65,7 @@ to every future recording. All settings changes in the popup are saved instantly
 - `background.js` — service worker orchestrating capture ↔ scroll
 - `offscreen.*` — offscreen document that runs `getUserMedia` + `MediaRecorder`
 - `content.js` — cinematic scroll engine (injected on demand)
+
+## License
+
+[MIT](LICENSE)
